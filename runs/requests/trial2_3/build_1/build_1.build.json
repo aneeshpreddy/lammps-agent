@@ -1,0 +1,95 @@
+{
+  "name": "build_1",
+  "force_field": "PCFF-INTERFACE (INTERFACE FF 1.5, class II)",
+  "surface_model": "c3s_040_surface_hydroxylated",
+  "supercell": [
+    2,
+    1,
+    2
+  ],
+  "surface_normal": "y",
+  "slab_thickness_A": 27.2635,
+  "height_A": 3.0,
+  "orientation": "flat",
+  "lateral_gap_A": 4.0,
+  "vacuum_above_A": 10.0,
+  "pce_extent_A": [
+    31.659,
+    21.683,
+    29.907
+  ],
+  "closest_pce_slab_distance_A": 4.0194,
+  "box": [
+    48.7384,
+    122.8529,
+    50.5496
+  ],
+  "natoms": 4696,
+  "slab_atoms": 4320,
+  "pce_atoms": 376,
+  "pce": {
+    "sequences": [
+      "MPMPMPMP"
+    ],
+    "chain_charges": [
+      -8
+    ],
+    "counterions": 8,
+    "elements": {
+      "C": 110,
+      "O": 60,
+      "H": 198,
+      "Na": 8
+    },
+    "net_charge": 0.0
+  },
+  "pce_spec": {
+    "name": "build_1_pce",
+    "monomers": {
+      "M": {
+        "kind": "diacid",
+        "deprotonated": 2
+      },
+      "P": {
+        "kind": "ether_peg",
+        "alpha_methyl": false,
+        "eo_units": 10,
+        "end": "OH",
+        "spacer": 1
+      }
+    },
+    "composition": {
+      "M": 4,
+      "P": 4
+    },
+    "sequence": "alternating",
+    "end_groups": [
+      "CH3",
+      "CH3"
+    ],
+    "n_chains": 1,
+    "counterion": "Na+",
+    "box": {
+      "padding": 2.0
+    },
+    "force_field": "pcff",
+    "seed": 1,
+    "conformation": "random",
+    "relax": true
+  },
+  "slab_build": {
+    "model": "c3s_040_surface_hydroxylated",
+    "supercell": [
+      2,
+      1,
+      2
+    ],
+    "model_sha256": {
+      "car": "58ba26f0fd9ff50af12801f383b02d847e22ef05866d2eaab1bf9dea382aacc6",
+      "mdf": "c9162f67cdb2419316dd27e137555bf630d6872a8a558a0bf0c2ff8551a8d486"
+    },
+    "lammps": "LAMMPS (22 Jul 2025 - Update 6)"
+  },
+  "data_file": "runs/requests/trial2_3/build_1/build_1.data",
+  "data_sha256": "3b8546b34f49cde17c2644763589445d2006896a935e1dba63c6af521a8b11dd"
+}

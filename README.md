@@ -1,4 +1,56 @@
-# lammps-agent — validator for LAMMPS DATA FILEs
+# AtomForge
+
+**From one plain-English sentence to a simulation-ready, validated LAMMPS data file for cement systems.**
+
+Type a request such as *"a PCE polymer with 12 methacrylic acid units and 4 PEG side chains, with calcium counter-ions"*, and AtomForge builds the full atomistic model (every atom, charge, bond, angle and force-field parameter) as a LAMMPS data file, checks it with 44 rules, and shows it in 3D, ready to download.
+
+![AtomForge result page](docs/showcase/result.jpg)
+
+## Why it matters
+
+Setting up a molecular-dynamics simulation of cement materials is slow, manual and error-prone. Commercial modelling packages cost lakhs of rupees a year, the researcher still chooses every atom type, charge and parameter by hand, and the software has a steep learning curve. Worse, many mistakes are silent: in my tests, LAMMPS ran more than half of deliberately broken input files without any error, producing results that look normal but are wrong.
+
+AtomForge automates the setup and checks the result, so that someone without a simulation background, such as an experimental cement chemist, can get a correct model of their own system.
+
+## How it works
+
+1. **The AI understands the request.** A large language model reads the plain-English request and writes a short specification (which polymer, how many units, which surface, which force field). It never writes the data file itself.
+2. **Code builds the file.** Deterministic builders grow the molecule, assign force-field types and charges from the INTERFACE force field, relax the geometry with LAMMPS and place it on a mineral surface.
+3. **Rules check it.** A validator runs 44 checks in four tiers: can the file be read, is it internally consistent, is it physically plausible, and does LAMMPS accept it. It is fixed code with no AI, so the same file always gets the same verdict, and every failure is explained.
+4. **If a check fails,** the exact problem goes back to the AI to fix, up to three tries. If a request cannot be built, the system declines with the reason instead of guessing.
+
+## Results
+
+- **Validator:** all 948 deliberately broken files were rejected, including all 521 that LAMMPS itself ran without stopping. All 36 correct files passed (no false alarms).
+- **Agent:** on 9 test tasks it had never seen, run 3 times each, it built a valid file of exactly the requested system in **27 of 27** runs, against 24 of 27 for a single AI call without tools.
+- Covers PCE superplasticisers of any architecture, the cement minerals of the INTERFACE FF 1.5 database (C3S, C3A, ettringite, tobermorite and more), and PCEs on mineral surfaces, in two force fields.
+
+## The web app
+
+| Build | Validate | Learn |
+|---|---|---|
+| ![Build](docs/showcase/build.jpg) | ![Validate](docs/showcase/validate.jpg) | ![Learn](docs/showcase/learn.jpg) |
+| Describe a system in words or start from an example; check every value before it is built. | Check any LAMMPS data file. Here LAMMPS runs a broken file, and the validator rejects it and says why. | A 12-step guide that teaches newcomers what a data file contains, with no prior knowledge needed. |
+
+## How AI was used
+
+- **Inside the product:** a hosted large language model turns the request into a specification and repairs it when a check fails. The design deliberately keeps the AI away from what it does badly (exact bookkeeping of thousands of atoms) and lets code and rules do that part.
+- **To build it:** the project was developed with an AI coding assistant, working from my specification and decisions through the validator, builders, agent, evaluation and web app.
+
+## Run it
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt -r web/requirements.txt
+export ANTHROPIC_API_KEY=...        # your own key; never stored in the repository
+./web/run.sh                       # opens http://localhost:8501
+```
+
+Building structures also needs LAMMPS and the INTERFACE FF 1.5 files (from their authors, the Heinz group), which are **not included** in this repository; see *Install* below. The validator works without them.
+
+---
+
+## Technical documentation: the validator and the agent
 
 A deterministic validator for LAMMPS DATA FILEs (`read_data` input). It is the first component of an agentic system that will generate those files for cementitious systems. The validator does not use the LLM, and it does not use the converters it checks (ASE, pymatgen, msi2lmp): it has its own parser, built from the LAMMPS `read_data` source.
 

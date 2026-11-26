@@ -1,0 +1,146 @@
+{
+ "source": "assistant",
+ "original": "short APEG superplasticizer, maybe 6 maleic and 6 APEG units with 10 EO each, sodium, pcff",
+ "final": "Build a LAMMPS data file in PCFF-INTERFACE for 1 chain of an HPEG-type PCE, with a backbone of 12 units: 6 maleic acid units (with 2 carboxylates (COO\u207b) each); 6 HPEG (methallyl ether) side-chain units with 10 EO units and a hydroxyl (OH) end, in an alternating sequence. Backbone end groups CH3 and CH3. Na\u207a counter-ions neutralise the 12 carboxylates (12 ions). Box padding 2 \u00c5 on every side.",
+ "config": {
+  "builder": "pce",
+  "force_field": "pcff",
+  "mineral": null,
+  "pce": {
+   "monomers": [
+    {
+     "label": "M",
+     "kind": "diacid",
+     "alpha_methyl": null,
+     "deprotonated": 2,
+     "eo_units": null,
+     "end": null,
+     "spacer": null
+    },
+    {
+     "label": "A",
+     "kind": "ether_peg",
+     "alpha_methyl": true,
+     "deprotonated": null,
+     "eo_units": 10,
+     "end": "OH",
+     "spacer": 1
+    }
+   ],
+   "composition": [
+    {
+     "label": "M",
+     "count": 6
+    },
+    {
+     "label": "A",
+     "count": 6
+    }
+   ],
+   "sequence": {
+    "mode": "alternating",
+    "explicit": null
+   },
+   "end_groups": [
+    "CH3",
+    "CH3"
+   ],
+   "n_chains": 1,
+   "counterion": "Na+",
+   "box_padding": 2.0,
+   "seed": 1
+  },
+  "surface": null,
+  "height": null,
+  "orientation": null,
+  "notes": ""
+ },
+ "provenance": {
+  "system": [
+   "inferred",
+   "APEG-maleic PCE built alone with the pce builder"
+  ],
+  "force_field": [
+   "stated",
+   "pcff = PCFF-INTERFACE"
+  ],
+  "n_chains": [
+   "default",
+   "one chain, none stated"
+  ],
+  "sequence": [
+   "inferred",
+   "alternating chosen as the common reading for maleic/APEG copolymers; not stated"
+  ],
+  "end_groups": [
+   "default",
+   "CH3 at both backbone ends"
+  ],
+  "counterion": [
+   "stated",
+   "Na+ added by the builder to neutralise the carboxylates"
+  ],
+  "box_padding": [
+   "default",
+   "2.0 \u00c5 on every side"
+  ],
+  "unit.M.count": [
+   "stated",
+   "6 maleic units per chain"
+  ],
+  "unit.M.type": [
+   "stated",
+   "diacid (maleic)"
+  ],
+  "unit.M.deprotonated": [
+   "inferred",
+   "2 carboxylates per unit (fully deprotonated), since sodium counter-ions are requested; Na+ is added to neutralise the carboxylates"
+  ],
+  "unit.A.count": [
+   "stated",
+   "6 APEG units per chain"
+  ],
+  "unit.A.type": [
+   "stated",
+   "ether_peg, APEG = allyl, alpha_methyl false, spacer 1"
+  ],
+  "unit.A.eo_units": [
+   "stated",
+   "10 EO units"
+  ],
+  "unit.A.end": [
+   "default",
+   "OH, the default for ether_peg"
+  ]
+ },
+ "edited": [
+  "unit.A.type"
+ ],
+ "ambiguities": [
+  [
+   "maleic deprotonation",
+   "fully deprotonated (2 per unit)",
+   [
+    "partly deprotonated (1 per unit)",
+    "fully protonated"
+   ]
+  ],
+  [
+   "'short' and 'maybe'",
+   "used 6 maleic and 6 APEG units as stated",
+   [
+    "different unit counts"
+   ]
+  ],
+  [
+   "sequence arrangement",
+   "alternating",
+   [
+    "random",
+    "block"
+   ]
+  ]
+ ],
+ "assistant": "assistant-v1 (2026-11-06)",
+ "text_edited": false
+}

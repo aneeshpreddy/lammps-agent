@@ -1,6 +1,9 @@
 .venv/
 .env
-runs/
+# run outputs stay local, except the saved results the website replays (offline mode / hosted copy)
+runs/*
+!runs/requests/
+!runs/assistant/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -11,3 +14,6 @@ data/corrupted/*.data
 data/converted/
 build/
 data/generated/
+
+# Claude Code project instructions: local only (deleted from GitHub on 2026-11-16)
+CLAUDE.md

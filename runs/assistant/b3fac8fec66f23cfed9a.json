@@ -1,0 +1,90 @@
+{
+ "input": "Build a PCE in the OPLS-AA force field with 10 acrylic acid and 5 MPEG units, in water.",
+ "ok": true,
+ "result": {
+  "buildable": false,
+  "out_of_scope_reason": "OPLS-AA is not available (only PCFF-INTERFACE and CVFF-INTERFACE), and the builders cannot add water or solvent.",
+  "spec": {
+   "builder": "pce",
+   "force_field": "pcff",
+   "mineral": null,
+   "pce": {
+    "monomers": [
+     {
+      "label": "A",
+      "kind": "acid",
+      "alpha_methyl": false,
+      "deprotonated": 0,
+      "eo_units": null,
+      "end": null,
+      "spacer": null
+     },
+     {
+      "label": "M",
+      "kind": "ester_peg",
+      "alpha_methyl": true,
+      "deprotonated": null,
+      "eo_units": null,
+      "end": "OCH3",
+      "spacer": null
+     }
+    ],
+    "composition": [
+     {
+      "label": "A",
+      "count": 10
+     },
+     {
+      "label": "M",
+      "count": 5
+     }
+    ],
+    "sequence": {
+     "mode": "random",
+     "explicit": null
+    },
+    "end_groups": [
+     "CH3",
+     "CH3"
+    ],
+    "n_chains": 1,
+    "counterion": null,
+    "box_padding": 2.0,
+    "seed": 1
+   },
+   "surface": null,
+   "height": null,
+   "orientation": null,
+   "notes": ""
+  },
+  "parameters": [
+   "system | inferred | single PCE chain with 10 acrylic acid and 5 MPEG units",
+   "force_field | stated | OPLS-AA requested but not available; pcff used as closest placeholder",
+   "n_chains | default | one chain",
+   "sequence | default | random",
+   "end_groups | default | CH3 at both ends",
+   "counterion | default | none; acid units are protonated so no counter-ions needed",
+   "box_padding | default | 2.0 \u00c5",
+   "unit.A.count | stated | 10",
+   "unit.A.type | stated | acrylic acid, acid kind, no alpha methyl",
+   "unit.A.deprotonated | default | 0 (COOH), so no counter-ions are needed for charge balance",
+   "unit.M.count | stated | 5",
+   "unit.M.type | inferred | MPEG read as methacrylate ester PEG, ester_peg",
+   "unit.M.eo_units | stated | not given, no documented default",
+   "unit.M.end | default | OCH3 for MPEG"
+  ],
+  "ambiguities": [
+   "MPEG unit type | methacrylate ester (MPEG) | acrylate ester",
+   "Acid protonation | COOH, uncharged | deprotonated carboxylate with counter-ions"
+  ],
+  "missing": [
+   "Force field: OPLS-AA not supported; choose pcff or cvff",
+   "Water/solvent cannot be built",
+   "Number of EO units in the MPEG side chain",
+   "Sequence arrangement and number of chains"
+  ]
+ },
+ "problems": [],
+ "model": "claude-sonnet-5-5",
+ "version": "assistant-v1 (2026-11-06)"
+}

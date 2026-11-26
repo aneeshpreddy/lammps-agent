@@ -1,0 +1,123 @@
+{
+ "source": "assistant",
+ "original": "Three HPEG chains, each with 12 acrylic acid units (all deprotonated) and 6 HPEG side chains of 23 EO units, random sequence, calcium counter-ions, PCFF-INTERFACE.",
+ "final": "Build a LAMMPS data file in PCFF-INTERFACE for 3 chains of an HPEG-type PCE, each with a backbone of 14 units: 8 acrylic acid units (deprotonated, COO\u207b); 6 HPEG (methallyl ether) side-chain units with 29 EO units and a hydroxyl (OH) end, in a random sequence. Backbone end groups CH3 and CH3. Ca\u00b2\u207a counter-ions neutralise the 24 carboxylates (12 ions). Box padding 2 \u00c5 on every side.",
+ "config": {
+  "builder": "pce",
+  "force_field": "pcff",
+  "mineral": null,
+  "pce": {
+   "monomers": [
+    {
+     "label": "A",
+     "kind": "acid",
+     "alpha_methyl": false,
+     "deprotonated": 1,
+     "eo_units": null,
+     "end": null,
+     "spacer": null
+    },
+    {
+     "label": "H",
+     "kind": "ether_peg",
+     "alpha_methyl": true,
+     "deprotonated": null,
+     "eo_units": 29,
+     "end": "OH",
+     "spacer": 1
+    }
+   ],
+   "composition": [
+    {
+     "label": "A",
+     "count": 8
+    },
+    {
+     "label": "H",
+     "count": 6
+    }
+   ],
+   "sequence": {
+    "mode": "random",
+    "explicit": null
+   },
+   "end_groups": [
+    "CH3",
+    "CH3"
+   ],
+   "n_chains": 3,
+   "counterion": "Ca2+",
+   "box_padding": 2.0,
+   "seed": 1
+  },
+  "surface": null,
+  "height": null,
+  "orientation": null,
+  "notes": ""
+ },
+ "provenance": {
+  "system": [
+   "stated",
+   "PCE with acrylic acid and HPEG units, 3 chains"
+  ],
+  "force_field": [
+   "stated",
+   "PCFF-INTERFACE (pcff)"
+  ],
+  "n_chains": [
+   "stated",
+   "three chains"
+  ],
+  "sequence": [
+   "stated",
+   "random"
+  ],
+  "end_groups": [
+   "default",
+   "backbone ends CH3 and CH3"
+  ],
+  "counterion": [
+   "stated",
+   "Ca2+ added by the builder to neutralise the carboxylates"
+  ],
+  "box_padding": [
+   "default",
+   "2.0 \u00c5 on every side"
+  ],
+  "unit.A.count": [
+   "stated",
+   "12 acrylic acid units per chain"
+  ],
+  "unit.A.type": [
+   "stated",
+   "acid, acrylic (alpha_methyl false)"
+  ],
+  "unit.A.deprotonated": [
+   "stated",
+   "1 = all carboxylate COO-; charge balanced by Ca2+ counter-ions added by the builder"
+  ],
+  "unit.H.count": [
+   "stated",
+   "6 HPEG side-chain units per chain"
+  ],
+  "unit.H.type": [
+   "stated",
+   "ether_peg, HPEG = methallyl, alpha_methyl true, spacer 1"
+  ],
+  "unit.H.eo_units": [
+   "stated",
+   "23 EO units"
+  ],
+  "unit.H.end": [
+   "default",
+   "HPEG side-chain end OH"
+  ]
+ },
+ "edited": [
+  "unit.A.count",
+  "unit.H.eo_units"
+ ],
+ "ambiguities": [],
+ "assistant": "assistant-v1 (2026-11-06)",
+ "text_edited": false
+}

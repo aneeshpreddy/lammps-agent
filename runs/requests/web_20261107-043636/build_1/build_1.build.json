@@ -1,0 +1,88 @@
+{
+  "name": "build_1",
+  "spec": {
+    "name": "build_1",
+    "monomers": {
+      "M": {
+        "kind": "diacid",
+        "deprotonated": 2
+      },
+      "A": {
+        "kind": "ether_peg",
+        "alpha_methyl": false,
+        "eo_units": 12,
+        "end": "OH",
+        "spacer": 1
+      }
+    },
+    "composition": {
+      "M": 6,
+      "A": 6
+    },
+    "sequence": "alternating",
+    "end_groups": [
+      "CH3",
+      "CH3"
+    ],
+    "n_chains": 1,
+    "counterion": "Na+",
+    "box": {
+      "padding": 2.0
+    },
+    "force_field": "pcff",
+    "seed": 1,
+    "conformation": "random",
+    "relax": true
+  },
+  "force_field": "PCFF-INTERFACE (INTERFACE FF 1.5, class II)",
+  "frc": "INTERFACE_FF_1_5/FORCE_FIELDS/pcff_interface_v1_5.frc",
+  "sequences": [
+    "MAMAMAMAMAMA"
+  ],
+  "chain_charges": [
+    -12
+  ],
+  "counterions": 12,
+  "natoms": 644,
+  "elements": {
+    "C": 188,
+    "O": 102,
+    "H": 342,
+    "Na": 12
+  },
+  "net_charge": 0.0,
+  "box": [
+    39.7857,
+    33.248,
+    47.5271
+  ],
+  "grower_min_nonbonded_distance_A": [
+    1.133
+  ],
+  "data_file": "runs/requests/web_20261107-043636/build_1/build_1.data",
+  "data_sha256": "b8cc7cf10e75c7a0472196944109abbf97043442a3fef3ac5a99c5f542932a6b",
+  "msi2lmp_missing_kinds": [
+    "angleangle",
+    "angleangledihedral",
+    "angledihedral",
+    "endbonddihedral",
+    "midbonddihedral"
+  ],
+  "msi2lmp_missing_messages": 5,
+  "cross_terms_zeroed": true,
+  "relaxed": true,
+  "stages": [
+    "soft A=10.0 (1-4 excluded)",
+    "soft A=40.0 (1-4 excluded)",
+    "soft A=100.0 (1-4 excluded)",
+    "lj/class2/coul/cut 10.0, dielectric 80"
+  ],
+  "final_energy_kcal_mol": -300.351497404507,
+  "conformation_attempts": 1,
+  "bond_strain": [
+    {
+      "worst_type_mean_deviation": 0.0261,
+      "max_bond_ratio": 1.0509
+    }
+  ]
+}

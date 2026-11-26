@@ -40,6 +40,20 @@ import assistant as A  # noqa: E402
 import urllib.parse  # noqa: E402
 import learn  # noqa: E402
 import viewer  # noqa: E402
+import shutil  # noqa: E402
+import yaml  # noqa: E402
+
+
+def _lammps_available() -> bool:
+    """True when the LAMMPS executable named in config.yaml is on PATH (Tier 3 needs it; a hosted copy may not have it)."""
+    try:
+        exe = (yaml.safe_load(open(os.path.join(ROOT, "config.yaml"))) or {}).get("lammps", {}).get("executable", "lmp_serial")
+    except Exception:
+        exe = "lmp_serial"
+    return shutil.which(exe) is not None
+
+
+LAMMPS_OK = _lammps_available()
 
 st.set_page_config(page_title="AtomForge", page_icon="⚛️", layout="wide", initial_sidebar_state="collapsed")
 
@@ -937,6 +951,10 @@ def generate(text: str, meta: dict):
             out = recorded().get(text)
             if not out:
                 box.empty()
+                if not HAS_KEY:
+                    st.info("This copy of AtomForge has no API key, so it replays the saved results of the example requests "
+                            "above instead of building new ones. Choose one of the examples to see a full build.")
+                    return
                 st.info("Offline mode replays saved results, and there is none for this exact request. Choose an example, "
                         "or turn offline mode off in Settings.")
                 return
@@ -1194,6 +1212,10 @@ def page_build():
         if S.get("offline"):
             res = A.cached(text)
             if not res:
+                if not HAS_KEY:
+                    st.info("This copy of AtomForge has no API key, so the assistant can only show its saved analysis of the "
+                            "example requests. Try the “loosely worded request” example.")
+                    return
                 st.info("Offline mode can only show saved analyses, and there is none for this exact request. Turn offline "
                         "mode off in Settings to use the assistant.")
                 return
@@ -1388,7 +1410,9 @@ def page_validate():
                 md(f"<div class='info'>{esc(note)}</div>")
             if path:
                 md(f"<p class='faint'>Selected: <code>{esc(os.path.basename(path))}</code></p>")
-            tier3 = st.toggle("Run LAMMPS as well (Tier 3)", value=True, help="Runs read_data and run 0 with the full force "
+            tier3 = st.toggle("Run LAMMPS as well (Tier 3)", value=LAMMPS_OK, disabled=not LAMMPS_OK,
+                              help=("LAMMPS is not installed on this machine, so Tier 3 is skipped; Tiers 0 to 2 still run. "
+                                    if not LAMMPS_OK else "") + "Runs read_data and run 0 with the full force "
                               "field on this machine's LAMMPS build. Takes a few seconds.")
             if st.button("Validate file  →", type="primary", width="stretch", disabled=not path):
                 with st.spinner("Checking the file…"):
@@ -1672,7 +1696,11 @@ def page_home():
 # --------------------------------------------------------------------------------------------- shell
 S = st.session_state
 S.setdefault("view", "compose")
-PAGES = ["Home", "Build", "Validate", "Learn", "About"]
+# Without an API key (for example on a hosted copy) AtomForge replays saved results only: no model call can be made.
+HAS_KEY = bool(os.environ.get("ANTHROPIC_API_KEY"))
+if not HAS_KEY:
+    S["offline"] = True
+PAGES =["Home", "Build", "Validate", "Learn", "About"]
 if "page" not in S:                              # a fresh visit or a reload: ?page=<name> opens that page
     S["page"] = st.query_params.get("page") if st.query_params.get("page") in PAGES else "Home"
 # Streamlit drops the value of a widget that is not drawn in a run; keep the request, the configuration and the
@@ -1715,9 +1743,10 @@ with h[2]:
                              format_func=lambda m: {"Dark": ":material/dark_mode: Dark", "Light": ":material/light_mode: Light"}[m],
                              label_visibility="collapsed", width="stretch")
         st.divider()
-        st.toggle("Offline mode", key="offline",
+        st.toggle("Offline mode", key="offline", disabled=not HAS_KEY,
                   help="Replays saved results and assistant analyses. Needs no internet connection.")
-        st.caption("Generation uses the model in config.yaml through the API key of this terminal.")
+        st.caption("Generation uses the model in config.yaml through the API key of this terminal." if HAS_KEY else
+                   "No API key on this machine: new builds are off, and the saved results of the examples are replayed.")
 md("<div class='rule'></div>")
 # Browser history: every page change adds an entry (?page=<name>), so Back and Forward move between pages and a
 # reload reopens the same page. Streamlit has no history support of its own, so a small script in the (same-origin)

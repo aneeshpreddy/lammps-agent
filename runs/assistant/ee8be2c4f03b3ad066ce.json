@@ -1,0 +1,89 @@
+{
+ "input": "I need a data file for a typical MPEG-type PCE in PCFF. Methacrylic acid backbone, 20 units in total with about 25% of them carrying MPEG side chains of 45 EO, methoxy capped, random order, neutralised with sodium.",
+ "ok": true,
+ "result": {
+  "buildable": true,
+  "out_of_scope_reason": "",
+  "spec": {
+   "builder": "pce",
+   "force_field": "pcff",
+   "mineral": null,
+   "pce": {
+    "monomers": [
+     {
+      "label": "A",
+      "kind": "acid",
+      "alpha_methyl": true,
+      "deprotonated": 1,
+      "eo_units": null,
+      "end": null,
+      "spacer": null
+     },
+     {
+      "label": "E",
+      "kind": "ester_peg",
+      "alpha_methyl": true,
+      "deprotonated": null,
+      "eo_units": 45,
+      "end": "OCH3",
+      "spacer": null
+     }
+    ],
+    "composition": [
+     {
+      "label": "A",
+      "count": 15
+     },
+     {
+      "label": "E",
+      "count": 5
+     }
+    ],
+    "sequence": {
+     "mode": "random",
+     "explicit": null
+    },
+    "end_groups": [
+     "CH3",
+     "CH3"
+    ],
+    "n_chains": 1,
+    "counterion": "Na+",
+    "box_padding": 2.0,
+    "seed": 1
+   },
+   "surface": null,
+   "height": null,
+   "orientation": null,
+   "notes": ""
+  },
+  "parameters": [
+   "system | stated | MPEG-type PCE, methacrylic acid backbone with MPEG methacrylate ester side chains",
+   "force_field | stated | PCFF-INTERFACE (pcff)",
+   "n_chains | default | one chain, number not stated",
+   "sequence | stated | random order",
+   "end_groups | default | CH3 at both backbone ends",
+   "counterion | stated | Na+ added by the builder to neutralise the carboxylates",
+   "box_padding | default | 2.0 A on every side",
+   "unit.A.count | inferred | 20 total units, 25% side-chain, so 15 acid units",
+   "unit.A.type | stated | methacrylic acid unit (alpha_methyl true)",
+   "unit.A.deprotonated | inferred | carboxylate (1) since neutralised with sodium; the builder adds Na+ to balance the charge",
+   "unit.E.count | inferred | about 25% of 20 units = 5 MPEG units",
+   "unit.E.type | stated | ester_peg, methacrylate ester (MPEG type)",
+   "unit.E.eo_units | stated | 45 EO units",
+   "unit.E.end | stated | methoxy capped (OCH3)"
+  ],
+  "ambiguities": [
+   "does 20 units include side-chain units | 20 total backbone units, 5 of which carry MPEG | 20 acid units plus extra side-chain units",
+   "25% is approximate | exactly 5 of 20 units | 4 of 20; 6 of 20",
+   "degree of deprotonation | all acid units carboxylate | partly deprotonated; fully protonated COOH",
+   "number of chains | 1 chain | several chains"
+  ],
+  "missing": [
+   "number of chains"
+  ]
+ },
+ "problems": [],
+ "model": "claude-sonnet-5-5",
+ "version": "assistant-v1 (2026-11-06)"
+}

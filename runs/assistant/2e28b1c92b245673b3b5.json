@@ -1,0 +1,82 @@
+{
+ "input": "Three HPEG chains, each with 12 acrylic acid units (all deprotonated) and 6 HPEG side chains of 23 EO units, random sequence, calcium counter-ions, PCFF-INTERFACE.",
+ "ok": true,
+ "result": {
+  "buildable": true,
+  "out_of_scope_reason": "",
+  "spec": {
+   "builder": "pce",
+   "force_field": "pcff",
+   "mineral": null,
+   "pce": {
+    "monomers": [
+     {
+      "label": "A",
+      "kind": "acid",
+      "alpha_methyl": false,
+      "deprotonated": 1,
+      "eo_units": null,
+      "end": null,
+      "spacer": null
+     },
+     {
+      "label": "H",
+      "kind": "ether_peg",
+      "alpha_methyl": true,
+      "deprotonated": null,
+      "eo_units": 23,
+      "end": "OH",
+      "spacer": 1
+     }
+    ],
+    "composition": [
+     {
+      "label": "A",
+      "count": 12
+     },
+     {
+      "label": "H",
+      "count": 6
+     }
+    ],
+    "sequence": {
+     "mode": "random",
+     "explicit": null
+    },
+    "end_groups": [
+     "CH3",
+     "CH3"
+    ],
+    "n_chains": 3,
+    "counterion": "Ca2+",
+    "box_padding": 2.0,
+    "seed": 1
+   },
+   "surface": null,
+   "height": null,
+   "orientation": null,
+   "notes": ""
+  },
+  "parameters": [
+   "system | stated | PCE with acrylic acid and HPEG units, 3 chains",
+   "force_field | stated | PCFF-INTERFACE (pcff)",
+   "n_chains | stated | three chains",
+   "sequence | stated | random",
+   "end_groups | default | backbone ends CH3 and CH3",
+   "counterion | stated | Ca2+ added by the builder to neutralise the carboxylates",
+   "box_padding | default | 2.0 \u00c5 on every side",
+   "unit.A.count | stated | 12 acrylic acid units per chain",
+   "unit.A.type | stated | acid, acrylic (alpha_methyl false)",
+   "unit.A.deprotonated | stated | 1 = all carboxylate COO-; charge balanced by Ca2+ counter-ions added by the builder",
+   "unit.H.count | stated | 6 HPEG side-chain units per chain",
+   "unit.H.type | stated | ether_peg, HPEG = methallyl, alpha_methyl true, spacer 1",
+   "unit.H.eo_units | stated | 23 EO units",
+   "unit.H.end | default | HPEG side-chain end OH"
+  ],
+  "ambiguities": [],
+  "missing": []
+ },
+ "problems": [],
+ "model": "claude-sonnet-5-5",
+ "version": "assistant-v1 (2026-11-06)"
+}

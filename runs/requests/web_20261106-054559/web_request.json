@@ -1,0 +1,5 @@
+{
+ "source": "as written",
+ "original": "Build a LAMMPS data file in PCFF-INTERFACE for 1 chain of an HPEG-type PCE, with a backbone of 12 units: 6 maleic acid units (with 2 carboxylates (COO\u207b) each); 6 HPEG (methallyl ether) side-chain units with 10 EO units and a hydroxyl (OH) end, in an alternating sequence. Backbone end groups CH3 and CH3. Na\u207a counter-ions neutralise the 12 carboxylates (12 ions). Box padding 2 \u00c5 on every side.",
+ "final": "Build a LAMMPS data file in PCFF-INTERFACE for 1 chain of an HPEG-type PCE, with a backbone of 12 units: 6 maleic acid units (with 2 carboxylates (COO\u207b) each); 6 HPEG (methallyl ether) side-chain units with 10 EO units and a hydroxyl (OH) end, in an alternating sequence. Backbone end groups CH3 and CH3. Na\u207a counter-ions neutralise the 12 carboxylates (12 ions). Box padding 2 \u00c5 on every side."
+}

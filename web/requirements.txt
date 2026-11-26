@@ -1,2 +1,8 @@
-# Website only (web/app.py); the project itself needs ../requirements.txt
+# Website (web/app.py) and everything it imports. Also used by hosting services that install from this file
+# (Streamlit Community Cloud looks next to the entrypoint first). Same pins as ../requirements.txt.
 streamlit==1.50.0
+numpy==2.0.2
+PyYAML==6.0.3
+anthropic==0.125.0
+matplotlib==3.9.4
+ase==3.26.0

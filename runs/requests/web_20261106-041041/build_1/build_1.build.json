@@ -1,0 +1,96 @@
+{
+  "name": "build_1",
+  "spec": {
+    "name": "build_1",
+    "monomers": {
+      "D": {
+        "kind": "acid",
+        "alpha_methyl": true,
+        "deprotonated": true
+      },
+      "A": {
+        "kind": "acid",
+        "alpha_methyl": true,
+        "deprotonated": false
+      },
+      "M": {
+        "kind": "ester_peg",
+        "alpha_methyl": true,
+        "eo_units": 12,
+        "end": "OCH3"
+      }
+    },
+    "composition": {
+      "D": 5,
+      "A": 5,
+      "M": 5
+    },
+    "sequence": "block",
+    "end_groups": [
+      "CH3",
+      "CH3"
+    ],
+    "n_chains": 1,
+    "counterion": "K+",
+    "box": {
+      "padding": 2.0
+    },
+    "force_field": "pcff",
+    "seed": 1,
+    "conformation": "random",
+    "relax": true
+  },
+  "force_field": "PCFF-INTERFACE (INTERFACE FF 1.5, class II)",
+  "frc": "INTERFACE_FF_1_5/FORCE_FIELDS/pcff_interface_v1_5.frc",
+  "sequences": [
+    "DDDDDAAAAAMMMMM"
+  ],
+  "chain_charges": [
+    -5
+  ],
+  "counterions": 5,
+  "natoms": 623,
+  "elements": {
+    "C": 187,
+    "O": 90,
+    "H": 341,
+    "K": 5
+  },
+  "net_charge": 0.0,
+  "box": [
+    36.5313,
+    39.681,
+    39.7742
+  ],
+  "grower_min_nonbonded_distance_A": [
+    0.655
+  ],
+  "data_file": "runs/requests/web_20261106-041041/build_1/build_1.data",
+  "data_sha256": "6c5a53ff53d569b4b635c17eb7543d0a2ae5df00fca43d7d843db85d7c8da2a4",
+  "msi2lmp_missing_kinds": [
+    "angleangle",
+    "angleangledihedral",
+    "angledihedral",
+    "bondangle",
+    "bondbond",
+    "endbonddihedral",
+    "midbonddihedral"
+  ],
+  "msi2lmp_missing_messages": 81,
+  "cross_terms_zeroed": true,
+  "relaxed": true,
+  "stages": [
+    "soft A=10.0 (1-4 excluded)",
+    "soft A=40.0 (1-4 excluded)",
+    "soft A=100.0 (1-4 excluded)",
+    "lj/class2/coul/cut 10.0, dielectric 80"
+  ],
+  "final_energy_kcal_mol": 145.667979935716,
+  "conformation_attempts": 1,
+  "bond_strain": [
+    {
+      "worst_type_mean_deviation": 0.0399,
+      "max_bond_ratio": 1.0642
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "name": "build_1",
+  "spec": {
+    "name": "build_1",
+    "monomers": {
+      "A": {
+        "kind": "acid",
+        "alpha_methyl": true,
+        "deprotonated": true
+      },
+      "M": {
+        "kind": "ester_peg",
+        "alpha_methyl": true,
+        "eo_units": 10,
+        "end": "OCH3"
+      }
+    },
+    "composition": {
+      "A": 6,
+      "M": 2
+    },
+    "sequence": "alternating",
+    "end_groups": [
+      "CH3",
+      "CH3"
+    ],
+    "n_chains": 1,
+    "counterion": "Ca2+",
+    "box": {
+      "padding": 2.0
+    },
+    "force_field": "pcff",
+    "seed": 1,
+    "conformation": "random",
+    "relax": true
+  },
+  "force_field": "PCFF-INTERFACE (INTERFACE FF 1.5, class II)",
+  "frc": "INTERFACE_FF_1_5/FORCE_FIELDS/pcff_interface_v1_5.frc",
+  "sequences": [
+    "AAMAAAMA"
+  ],
+  "chain_charges": [
+    -6
+  ],
+  "counterions": 3,
+  "natoms": 247,
+  "elements": {
+    "C": 76,
+    "O": 36,
+    "H": 132,
+    "Ca": 3
+  },
+  "net_charge": -0.0,
+  "box": [
+    23.3752,
+    24.652,
+    21.925
+  ],
+  "grower_min_nonbonded_distance_A": [
+    1.108
+  ],
+  "data_file": "runs/requests/trial_5/build_1/build_1.data",
+  "data_sha256": "f5ca37b5c51c3ed7a968fca3db5d3dea43b0d031b9df85ef3d1f2761ed8870ac",
+  "msi2lmp_missing_kinds": [
+    "angleangle",
+    "angleangledihedral",
+    "angledihedral",
+    "bondangle",
+    "bondbond",
+    "endbonddihedral",
+    "midbonddihedral"
+  ],
+  "msi2lmp_missing_messages": 75,
+  "cross_terms_zeroed": true,
+  "relaxed": true,
+  "stages": [
+    "soft A=10.0 (1-4 excluded)",
+    "soft A=40.0 (1-4 excluded)",
+    "soft A=100.0 (1-4 excluded)",
+    "lj/class2/coul/cut 10.0, dielectric 80"
+  ],
+  "final_energy_kcal_mol": 170.238726428408,
+  "conformation_attempts": 1,
+  "bond_strain": [
+    {
+      "worst_type_mean_deviation": 0.0453,
+      "max_bond_ratio": 1.074
+    }
+  ]
+}

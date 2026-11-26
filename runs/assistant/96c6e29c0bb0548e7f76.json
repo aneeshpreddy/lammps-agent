@@ -1,0 +1,100 @@
+{
+ "input": "Can you put a short APEG-type PCE on the hydroxylated C3S (040) surface? Something like 4 maleic acid units alternating with 4 APEG units of 10 EO, sodium counterions, lying flat about 3 Angstrom above the surface, PCFF, 2x2 surface cells.",
+ "ok": true,
+ "result": {
+  "buildable": true,
+  "out_of_scope_reason": "",
+  "spec": {
+   "builder": "composite",
+   "force_field": "pcff",
+   "mineral": null,
+   "pce": {
+    "monomers": [
+     {
+      "label": "M",
+      "kind": "diacid",
+      "alpha_methyl": null,
+      "deprotonated": 2,
+      "eo_units": null,
+      "end": null,
+      "spacer": null
+     },
+     {
+      "label": "A",
+      "kind": "ether_peg",
+      "alpha_methyl": false,
+      "deprotonated": null,
+      "eo_units": 10,
+      "end": "OH",
+      "spacer": 1
+     }
+    ],
+    "composition": [
+     {
+      "label": "M",
+      "count": 4
+     },
+     {
+      "label": "A",
+      "count": 4
+     }
+    ],
+    "sequence": {
+     "mode": "alternating",
+     "explicit": null
+    },
+    "end_groups": [
+     "CH3",
+     "CH3"
+    ],
+    "n_chains": 1,
+    "counterion": "Na+",
+    "box_padding": null,
+    "seed": 1
+   },
+   "surface": {
+    "model": "c3s_040_surface_hydroxylated",
+    "supercell": [
+     2,
+     1,
+     2
+    ]
+   },
+   "height": 3.0,
+   "orientation": "flat",
+   "notes": ""
+  },
+  "parameters": [
+   "system | inferred | PCE (APEG) on the hydroxylated C3S (040) surface slab, composite builder",
+   "force_field | stated | PCFF-INTERFACE (pcff)",
+   "n_chains | default | one chain, none specified",
+   "sequence | stated | alternating maleic and APEG units",
+   "end_groups | default | CH3 at both backbone ends",
+   "counterion | stated | Na+ added by the builder to neutralise the carboxylates",
+   "box_padding | default | not used for composite (null)",
+   "unit.M.count | stated | 4 maleic units",
+   "unit.M.type | stated | diacid (maleic)",
+   "unit.M.deprotonated | inferred | read as fully deprotonated (2 carboxylates per unit); Na+ counter-ions added by the builder to neutralise the carboxylates",
+   "unit.A.count | stated | 4 APEG units",
+   "unit.A.type | stated | ether_peg, APEG: alpha_methyl false, spacer 1",
+   "unit.A.eo_units | stated | 10 EO units",
+   "unit.A.end | default | OH, default for ether_peg",
+   "surface.model | stated | c3s_040_surface_hydroxylated",
+   "surface.supercell | inferred | 2x2 lateral cells; surface normal is y so [2,1,2]",
+   "height | stated | 3 \u00c5 above the surface",
+   "orientation | stated | flat"
+  ],
+  "ambiguities": [
+   "maleic acid deprotonation | fully deprotonated (2 per unit) with Na+ | partly deprotonated; fully protonated (COOH)",
+   "'4 maleic units alternating with 4 APEG units' | 8 backbone units total, 4 of each | counts differ per chain; multiple chains",
+   "number of chains | one chain | several chains"
+  ],
+  "missing": [
+   "number of chains (default one assumed)",
+   "deprotonation state of maleic units"
+  ]
+ },
+ "problems": [],
+ "model": "claude-sonnet-5-5",
+ "version": "assistant-v1 (2026-11-06)"
+}

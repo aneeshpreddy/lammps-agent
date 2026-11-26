@@ -1,0 +1,38 @@
+{
+ "input": "Give me a 2x2x2 supercell of the tricalcium silicate (C3S) unit cell in CVFF-INTERFACE.",
+ "ok": true,
+ "result": {
+  "buildable": true,
+  "out_of_scope_reason": "",
+  "spec": {
+   "builder": "minerals",
+   "force_field": "cvff",
+   "mineral": {
+    "model": "c3s_unit_cell_minimized",
+    "supercell": [
+     2,
+     2,
+     2
+    ]
+   },
+   "pce": null,
+   "surface": null,
+   "height": null,
+   "orientation": null,
+   "notes": ""
+  },
+  "parameters": [
+   "system | stated | 2x2x2 supercell of the C3S unit cell",
+   "force_field | stated | CVFF-INTERFACE (cvff), supported for C3S",
+   "mineral.model | inferred | c3s_unit_cell is a defective entry, so the minimized C3S unit cell is used",
+   "mineral.supercell | stated | 2x2x2 replications along a, b, c"
+  ],
+  "ambiguities": [
+   "C3S unit cell model | c3s_unit_cell_minimized (triclinic-type monoclinic cell, 12.185 x 7.035 x 9.353 \u00c5) | c3s_rectangular_cell_minimized (orthogonal cell)"
+  ],
+  "missing": []
+ },
+ "problems": [],
+ "model": "claude-sonnet-5-5",
+ "version": "assistant-v1 (2026-11-06)"
+}
