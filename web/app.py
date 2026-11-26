@@ -31,12 +31,43 @@ import streamlit.components.v1 as components
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# A hosted copy has no folders beside the repository (CEMENT_MINERALS, INTERFACE_FF_1_5) and does not ship them. The website
+# needs only two facts from them, kept in web/hosted_data/hosted_facts.json: the mineral model names (no structures) and
+# the .frc atom-type -> element column (no force-field parameters). Used only when the folders are missing.
+_HOSTED_FACTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hosted_data", "hosted_facts.json")
+HOSTED_FACTS = None
+if not os.path.isdir(os.path.join(os.path.dirname(ROOT), "CEMENT_MINERALS")) and os.path.exists(_HOSTED_FACTS):
+    HOSTED_FACTS = json.load(open(_HOSTED_FACTS))
+    import tools.facts as _tf  # noqa: E402
+    _tf.cement_models = lambda: list(HOSTED_FACTS["cement_models"])
+    import validator.config as _vc  # noqa: E402
+    _frc_orig = _vc._frc_elements
+
+    def _frc_hosted(path):          # the configs name ../INTERFACE_FF_1_5/FORCE_FIELDS/*.frc beside the repository
+        if not os.path.exists(path):
+            table = HOSTED_FACTS["frc_elements"].get(os.path.basename(path))
+            if table is not None:
+                return dict(table)
+        return _frc_orig(path)
+    _vc._frc_elements = _frc_hosted
 from agents.baseline import MODEL, to_builder_spec  # noqa: E402
 from agents.loop import AgentSystem, declared_config_for  # noqa: E402
 from eval.analyse import spec_diff  # noqa: E402
 from validator import load_config, validate  # noqa: E402
 from validator.registry import config_for  # noqa: E402
 import assistant as A  # noqa: E402
+if HOSTED_FACTS:
+    from builders.minerals import KNOWN_DEFECTIVE as _KNOWN_DEFECTIVE  # noqa: E402
+
+    def _catalogue_hosted() -> list:  # same result as A.mineral_catalogue(), from the model names in hosted_facts.json
+        out = []
+        for name in HOSTED_FACTS["cement_models"]:
+            ffs = [ff for ff in ("pcff", "cvff")
+                   if os.path.exists(os.path.join(ROOT, "data", "reference", "minerals", f"{name}_{ff}.data"))]
+            if name not in _KNOWN_DEFECTIVE and ffs:
+                out.append({"name": name, "surface": "surface" in name, "ffs": ffs})
+        return out
+    A.mineral_catalogue = _catalogue_hosted
 import urllib.parse  # noqa: E402
 import learn  # noqa: E402
 import viewer  # noqa: E402
@@ -1431,12 +1462,18 @@ def page_validate():
         _, res, row = chk
         fails = [c for c in res.checks if c.verdict == "FAIL"]
         incomplete = [c for c in res.checks if c.verdict in ("NOT_CALIBRATED", "NOT_EVALUATED")]
+        # Only Tier 3 left out because this machine has no LAMMPS (e.g. a hosted copy): say so plainly. It is still not
+        # counted as a pass: the wording names the tiers that did run.
+        only_t3 = bool(incomplete) and not fails and not LAMMPS_OK and all(c.tier == 3 for c in incomplete)
+        n_run = len(res.checks) - len(incomplete)
         lam = LAMMPS_ALONE.get((row or {}).get("lammps_alone", ""), None)
         if row and row.get("kind") == "positive":
             lam = ("Runs", "A correct file runs normally.")
         with st.container(key="card_vresult"):
             if fails:
                 md(f"<span class='badge bad'>✕ Failed validation · {len(fails)} check{'s' if len(fails) != 1 else ''}</span>")
+            elif only_t3:
+                md(f"<span class='badge ok'>✓ Tiers 0–2 passed · Tier 3 (LAMMPS) not run on this server</span>")
             elif incomplete:
                 md(f"<span class='badge warn'>! Incomplete · {len(incomplete)} check{'s' if len(incomplete) != 1 else ''} not evaluated</span>")
             else:
@@ -1447,6 +1484,9 @@ def page_validate():
                         "<div class='sub'>Measured only for the example files.</div></div>")
             val_html = (f"<div class='card'><div class='h'>This validator</div><div class='big' style='color:{OK}'>✓ Passed</div>"
                         f"<div class='sub'>All {len(res.checks)} checks passed.</div></div>" if not fails and not incomplete else
+                        f"<div class='card'><div class='h'>This validator</div><div class='big' style='color:{OK}'>✓ Passed Tiers 0–2</div>"
+                        f"<div class='sub'>All {n_run} checks of Tiers 0–2 passed. Tier 3 runs LAMMPS itself, which this server "
+                        f"does not have, so it was not run.</div></div>" if only_t3 else
                         f"<div class='card'><div class='h'>This validator</div><div class='big' style='color:{WARN}'>! Incomplete</div>"
                         f"<div class='sub'>{len(res.checks) - len(incomplete)} of {len(res.checks)} passed; {len(incomplete)} not "
                         f"evaluated, which never counts as a pass.</div></div>" if not fails else
@@ -1479,6 +1519,9 @@ def page_validate():
             if fails and incomplete:
                 md(f"<div class='attn'>{len(incomplete)} later check{'s' if len(incomplete) != 1 else ''} not evaluated: "
                    f"a tier stops the tiers above it when it fails.</div>")
+            elif only_t3:
+                md(f"<div class='attn'>Tier 3 ({len(incomplete)} checks) needs LAMMPS installed, so it is skipped on this server. "
+                   f"Run AtomForge on your own computer with LAMMPS to include it.</div>")
             else:
                 for c in incomplete[:4]:
                     md(f"<div class='attn'><b>{esc(c.property)} · {esc(c.verdict.replace('_', ' ').lower())}</b> — {esc(c.message[:220])}</div>")
