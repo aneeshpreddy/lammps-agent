@@ -8,7 +8,7 @@ textColor = "#e6edf7"
 font = "sans serif"
 
 [server]
-headless = false
+headless = true                # no browser launch or first-run prompt (needed on a server); web/run.sh opens the browser locally
 address = "localhost"          # this Mac only: generation spends the team's API credits
 
 [browser]
