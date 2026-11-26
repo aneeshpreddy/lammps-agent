@@ -2,6 +2,10 @@
 
 **From one plain-English sentence to a simulation-ready, validated LAMMPS data file for cement systems.**
 
+### ▶ [Try AtomForge live: atomforge.streamlit.app](https://atomforge.streamlit.app/)
+
+No sign-up or API key needed. In the live version, **Build** replays the saved results of the five example requests (3D view, validation and the downloadable data file), **Validate** checks the example files or any LAMMPS data file you upload, and **Learn** walks through the 12-step guide. It runs without an API key and without LAMMPS, so new AI builds and the LAMMPS tier of the validator are available only when you run it yourself (see *Run it* below). If the page says the app is asleep, click the button to wake it (about 30 seconds).
+
 Type a request such as *"a PCE polymer with 12 methacrylic acid units and 4 PEG side chains, with calcium counter-ions"*, and AtomForge builds the full atomistic model (every atom, charge, bond, angle and force-field parameter) as a LAMMPS data file, checks it with 44 rules, and shows it in 3D, ready to download.
 
 ![AtomForge result page](docs/showcase/result.jpg)
