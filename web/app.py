@@ -1367,7 +1367,8 @@ def page_validate():
     S = st.session_state
     page_header("Validate", "Validate a <span>LAMMPS data file</span>.",
                 "Check any LAMMPS data file — from AtomForge, EMC, Materials Studio, msi2lmp or written by hand — in four "
-                "tiers, up to and including LAMMPS itself. Runs locally; nothing is uploaded anywhere.")
+                "tiers, up to and including LAMMPS itself. Files are checked on the computer running AtomForge and are "
+                "sent nowhere else.")
     matrix = {}
     mpath = os.path.join(ROOT, "docs", "validator_matrix.csv")
     if os.path.exists(mpath):
